@@ -34,13 +34,13 @@ export function RadioDropdown<T extends string>({
     }, [open]);
 
     return (
-        <div ref={ref} className={`relative inline-block ${className}`}>
+        <div ref={ref} className={`relative w-full ${className}`}>
             {/* DROPDOWN BUTTON */}
             <button
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpen((prev) => !prev)}
-                className="flex min-w-32 items-center justify-center gap-2 rounded-md border border-neutral-500 bg-neutral-950/90 px-3 py-1.5 text-sm font-medium text-neutral-100 hover:border-neutral-400"
+                className="flex min-w-32 items-center justify-center gap-2 rounded-md border border-neutral-500 bg-neutral-950/90 px-3 py-1.5 text-sm font-medium text-neutral-100 hover:border-neutral-400 w-full"
             >
                 <span className="capitalize">{value}</span>
                 <svg

@@ -48,14 +48,14 @@ const ScoreBar = ({
                     </span>
                 </h2>
             </div>
-            <div className="md:divide-x divide-neutral-800 text-center flex">
-                <div className="flex gap-3 px-3 items-center">
+            <div className="flex w-full text-center md:divide-x md:divide-neutral-800">
+                <div className="flex flex-1 min-w-0 items-center px-3 md:flex-initial md:gap-3">
                     <RadioDropdown
                         list={DIFFICULTY_LEVELS}
                         value={difficulty}
                         handleChange={handleDifficultyChange}
                         label="Difficulty"
-                        className="md:hidden"
+                        className="w-full md:hidden"
                     />
 
                     <div className="hidden items-center gap-2 md:flex">
@@ -74,13 +74,14 @@ const ScoreBar = ({
                         ))}
                     </div>
                 </div>
-                <div className="flex gap-3 px-3">
+
+                <div className="flex flex-1 min-w-0 items-center px-3 md:flex-initial md:gap-3">
                     <RadioDropdown
                         list={MODE_TYPE}
                         value={mode}
                         handleChange={handleModeChange}
                         label="Mode"
-                        className="md:hidden"
+                        className="w-full md:hidden"
                     />
 
                     <div className="hidden items-center gap-2 md:flex">
