@@ -38,3 +38,12 @@ export type ResultsProps = {
   type: ResultsType;
   handleGoBack: () => void;
 }
+
+
+export type RadioDropdownProps<T extends string> = {
+  list: readonly T[];
+  value: T;
+  handleChange: (value: T) => void;
+  label?: string;
+  className?: string;
+};

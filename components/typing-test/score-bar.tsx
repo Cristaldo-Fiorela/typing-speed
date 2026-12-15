@@ -2,6 +2,7 @@ import { DIFFICULTY_LEVELS, MODE_TYPE } from "@/types/types";
 import { ScoreBarProps } from "@/types/component-types";
 
 import SquareButton from "../ui/square-button";
+import { RadioDropdown } from "../ui/radio-dropdown";
 
 const ScoreBar = ({
     difficulty,
@@ -14,7 +15,7 @@ const ScoreBar = ({
     isRunning,
 }: ScoreBarProps) => {
     return (
-        <div className="flex justify-between items-center border-b border-neutral-800 text-neutral-400 pb-3">
+        <div className="flex flex-col gap-4 md:flex-row justify-between items-center border-b border-neutral-800 text-neutral-400 pb-3">
             <div className="divide-x divide-neutral-800 text-center flex">
                 <h2 className="px-3">
                     WPM:{" "}
@@ -47,36 +48,56 @@ const ScoreBar = ({
                     </span>
                 </h2>
             </div>
-            <div className="divide-x divide-neutral-800 text-center flex">
-                <div className="flex gap-3 px-3">
-                    <h2>Difficulty:</h2>
-                    {DIFFICULTY_LEVELS.map((level) => (
-                        <SquareButton
-                            key={level}
-                            id={level}
-                            value={level}
-                            className={"capitalize"}
-                            active={level === difficulty}
-                            onClick={() => handleDifficultyChange(level)}
-                        >
-                            {level}
-                        </SquareButton>
-                    ))}
+            <div className="md:divide-x divide-neutral-800 text-center flex">
+                <div className="flex gap-3 px-3 items-center">
+                    <RadioDropdown
+                        list={DIFFICULTY_LEVELS}
+                        value={difficulty}
+                        handleChange={handleDifficultyChange}
+                        label="Difficulty"
+                        className="md:hidden"
+                    />
+
+                    <div className="hidden items-center gap-2 md:flex">
+                        <h2>Difficulty:</h2>
+                        {DIFFICULTY_LEVELS.map((level) => (
+                            <SquareButton
+                                key={level}
+                                id={level}
+                                value={level}
+                                className={"capitalize"}
+                                active={level === difficulty}
+                                onClick={() => handleDifficultyChange(level)}
+                            >
+                                {level}
+                            </SquareButton>
+                        ))}
+                    </div>
                 </div>
                 <div className="flex gap-3 px-3">
-                    <h2>Mode:</h2>
-                    {MODE_TYPE.map((m) => (
-                        <SquareButton
-                            key={m}
-                            id={m}
-                            value={m}
-                            className="capitalize"
-                            active={m === mode}
-                            onClick={() => handleModeChange(m)}
-                        >
-                            {m}
-                        </SquareButton>
-                    ))}
+                    <RadioDropdown
+                        list={MODE_TYPE}
+                        value={mode}
+                        handleChange={handleModeChange}
+                        label="Mode"
+                        className="md:hidden"
+                    />
+
+                    <div className="hidden items-center gap-2 md:flex">
+                        <h2>Mode:</h2>
+                        {MODE_TYPE.map((m) => (
+                            <SquareButton
+                                key={m}
+                                id={m}
+                                value={m}
+                                className="capitalize"
+                                active={m === mode}
+                                onClick={() => handleModeChange(m)}
+                            >
+                                {m}
+                            </SquareButton>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>
