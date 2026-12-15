@@ -32,7 +32,7 @@ const Results = ({
                             height={60}
                         />
                     </span>
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center text-center">
                         <h2 className="text-2xl font-bold">
                             {RESULTS_INFO[type]?.title}
                         </h2>
@@ -42,7 +42,7 @@ const Results = ({
                     </div>
                 </section>
 
-                <div className="grid grid-cols-3 gap-4 w-full max-w-md">
+                <div className="flex flex-col md:grid md:grid-cols-3 gap-4 w-full max-w-md">
                     <StadisticBox title="WPM">
                         <p className="font-bold">{WPM}</p>
                     </StadisticBox>
@@ -108,7 +108,7 @@ const Results = ({
                         aria-hidden
                         width={32}
                         height={32}
-                        className="pointer-events-none absolute left-0 top-1/4"
+                        className="pointer-events-none absolute left-0 top-1/6 md:top-1/4 size-5 md:size-8 lg:size-10"
                     />
                     <Image
                         src="/icons/pattern-star-1.svg"
@@ -116,7 +116,7 @@ const Results = ({
                         aria-hidden
                         width={64}
                         height={64}
-                        className="pointer-events-none absolute right-0 top-1/2"
+                        className="pointer-events-none absolute right-0 bottom-0 md:top-1/2 size-10 md:size-14 lg:size-20"
                     />
                 </>
             )}
