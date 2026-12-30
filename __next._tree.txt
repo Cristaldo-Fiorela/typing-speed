@@ -1,0 +1,3 @@
+:HL["/typing-speed/_next/static/chunks/0_8cg0r365wmm.css","style"]
+:HL["/typing-speed/_next/static/media/Sora_VariableFont_wght-s.p.1wh5z_bb5u7cx.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"VBocRB3ktxZ-Jw1o_rZEk"}
